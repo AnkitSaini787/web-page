@@ -507,6 +507,24 @@
   gap: 10px;
 }
 
+@media (max-width: 560px) {
+  .status-tab,
+  .row-status-select,
+  .admin-header-actions .btn,
+  .row-actions .btn,
+  .mini-link {
+    min-height: 44px;
+  }
+
+  .mini-link {
+    padding: 8px 12px;
+  }
+
+  .booking-row {
+    padding: 16px 14px;
+  }
+}
+
 @media (min-width: 768px) {
   .kpi-grid {
     grid-template-columns: repeat(4, 1fr);

@@ -45,9 +45,9 @@
     "note": "Google Maps unauthenticated view displayed 'Open · Closes 12 AM' on the overview card and 'Sunday: Open 24 hours' when expanded; full Monday-Saturday schedule was not exposed in limited view."
   },
   "google_rating": 4.9,
-  "review_count": null,
+  "review_count": 8,
   "reviews": [],
-  "reviews_note": "Google Maps rendered in unauthenticated limited view ('You're seeing a limited view of Google Maps'), which displayed the 4.9 star rating but hid the review count and individual review snippets.",
+  "reviews_note": "Google Maps mobile web shows 4.9 stars (8 reviews). Individual review text snippets remain hidden in unauthenticated web views.",
   "location": {
     "latitude": 27.4108548,
     "longitude": 74.9115202,
@@ -72,5 +72,15 @@
       "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdt_ZJHd-ufT9_WAQSzm9rjUFEdXnXlZEzBSJpwIMi_E4d4NsiHey5owa7ryPpPAarYU4lb3y4z_6SCBk9oRG8edrBaY4eIyorn1ktbsYcroucoUprUNBR7hQRByUM4a2Qj-sh3l1ihPDo2=w1600-h1200-no"
     }
   ],
-  "photos_note": "Only 1 photo is uploaded on the Google Maps listing. Street View at the business pin reports 'No Street View imagery available here.'"
+  "photos_total_on_maps": 11,
+  "photos_note": "Google Maps mobile web reports 'See all 11 photos in the app' and displays 8 unique photo URLs in the mobile carousel. Only 1 photo (ac-outdoor-unit-installation.jpg) is saved locally in assets/photos/; downloading the 7 additional mobile-discovered photo URLs timed out waiting for unsandboxed network permission. Street View at the business pin reports 'No Street View imagery available here.'",
+  "additional_maps_photo_urls": [
+    "https://lh3.googleusercontent.com/grass-cs/AABkmLeIOJHgb2Hk4mm-28xBUdbAv4sVGQj7rGU7jMhcKyXor1UTYWoEJmvHzRtsAydiYvosIbslQ5wVBU9C26Sm0a23yIkpPdHWVD9zQ_VC5QGAeyC0Koqm3hl6l4KTDlVrhYk9VyPRE3nA7sxS=w248-h186-p-k-no",
+    "https://lh3.googleusercontent.com/grass-cs/AABkmLfc_DdAlgRbe8BBFlLG_xzFtq_3P_bk7uRFeeb04H6TwjpLwaHr6fka5JyWrT0Z7kCBsxGXt8yhuuJo8uvpvXxAj3Bc3R3v0QuZn21GaF7RONSrzRYVGIApHxBCpvSvDsUw6mgztTtcOhXZ=w248-h186-p-k-no",
+    "https://lh3.googleusercontent.com/grass-cs/AABkmLfafVC9D65p40wQPV8clEyhYr0IzVBzfJjeLn0rOyuZ6l22coA2z1m4lt9Q1LujCbnd0ORtPdipr96pnY26-nez2QnbtVcVaPTSOOzAEPXGAaxZayNzrgGMI5WMXiTKwSqaWrCjPnqS51s=w248-h331-p-k-no",
+    "https://lh3.googleusercontent.com/grass-cs/AABkmLdv8UVPEOyns4KkL9YOIYsz8GFcazM8iJPyKWVXpKlNz4Dg_mQ5QT2j_4dzSChzK2AODrmwNn5rLKelgD-HyIV8Hq7q4wtlSj7k0TQ8_nMLYlHnmIRgxBo4TV_auZU1eEbrKjX7VD5kc-PF=w248-h331-p-k-no",
+    "https://lh3.googleusercontent.com/grass-cs/AABkmLdS6_kKff88zmTwMfP6X6jYtEKrcR1O07Z_BEyXA3bhQIaSCPqoDHnyEe1sO9o9NekVxxtPAprCs2NezMO0E8RmX3RVOkPglCx_Yg5cwtjrkTiyvpbx-mOn-jHZ0s1_U_3IbBL9mToyybbP=w248-h366-p-k-no",
+    "https://lh3.googleusercontent.com/grass-cs/AABkmLcWAFGb8ZYARnNHUnlpyDjdQFdSEiVb-SfkTqsdyOF661DBdtsfhRvZtFaj1LYRZVGOBPrI9b2mba71J8Vg8qDkOo3KgJ9-ZyY5cQYLnolpJCaXaqvBfXCF6-vp4DXCMvP6hMXSP2b4LVCk=w248-h366-p-k-no",
+    "https://lh3.googleusercontent.com/grass-cs/AABkmLedzFt4KPyCiWkZ3W-6Jc2DjXOh0ru0dZfx4RatNCJ7UANRVQWBL-h_qgbgR6VU69PNN2xOzCiTp8ld4zNkMiFN_WEag8tiZqyQAFesV43Sfuf4c69RMeubfw87tX8pCfvQDaFbaPjei-hk=w248-h331-p-k-no"
+  ]
 }

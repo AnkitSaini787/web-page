@@ -45,7 +45,7 @@
       gallery_eyebrow: "Work &amp; Workshop Showcase",
       gallery_title: "Photo Gallery",
       gallery_desc:
-        "Featuring our verified installation photo from Google Maps alongside illustrated service guides for our core cooling and water purifier work.",
+        "Real field installations, workshop storefront, and appliance repair photos from Shri Shyam Refrigeration Losal’s Google Maps listing.",
       reviews_eyebrow: "Verified Google Reputation",
       reviews_title: "Trusted by Families &amp; Shops in Losal",
       book_eyebrow: "Fast Callback &amp; Visit",
@@ -104,7 +104,8 @@
       extra_sub: "श्री श्याम रेफ्रिजरेशन लोसल की Google Maps प्रोफाइल पर सूचीबद्ध:",
       gallery_eyebrow: "कार्य एवं वर्कशॉप झलक",
       gallery_title: "फोटो गैलरी",
-      gallery_desc: "Google Maps से प्राप्त वास्तविक इंस्टॉलेशन फोटो और हमारी प्रमुख सेवाओं के गाइड कार्ड।",
+      gallery_desc:
+        "हमारे वर्कशॉप और Google Maps से वास्तविक ए.सी. इंस्टॉलेशन, फ्रिज रिपेयर और दुकान की तस्वीरें।",
       reviews_eyebrow: "गूगल मैप्स प्रतिष्ठा",
       reviews_title: "लोसल के परिवारों और दुकानों का भरोसा",
       book_eyebrow: "तुरंत कॉलबैक",
@@ -641,34 +642,97 @@
     }
   }
 
-  function initLightbox() {
-    var openBtn = document.getElementById("open-lightbox");
-    var lightbox = document.getElementById("photo-lightbox");
-    var closeBtn = document.getElementById("close-lightbox");
-    var backdrop = document.getElementById("lightbox-backdrop");
-    if (!openBtn || !lightbox || !closeBtn) return;
+  function initGalleryCarousel() {
+    var carousel = document.getElementById("gallery-carousel");
+    var viewport = document.getElementById("carousel-viewport");
+    var track = document.getElementById("carousel-track");
+    var prevBtn = document.getElementById("carousel-prev");
+    var nextBtn = document.getElementById("carousel-next");
+    var counterEl = document.getElementById("carousel-counter");
+    var dots = document.querySelectorAll("#carousel-dots .carousel-dot");
 
-    function open() {
-      lightbox.hidden = false;
-      document.body.style.overflow = "hidden";
-      closeBtn.focus();
+    if (!carousel || !track) return;
+
+    var slides = track.querySelectorAll(".carousel-slide");
+    var total = slides.length;
+    if (!total) return;
+
+    var currentIndex = 0;
+
+    function goTo(index) {
+      currentIndex = (index + total) % total;
+      track.style.transform = "translateX(-" + currentIndex * 100 + "%)";
+
+      slides.forEach(function (slide, idx) {
+        slide.setAttribute("aria-hidden", String(idx !== currentIndex));
+      });
+
+      dots.forEach(function (dot, idx) {
+        var active = idx === currentIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", String(active));
+      });
+
+      if (counterEl) {
+        counterEl.textContent = String(currentIndex + 1) + " / " + String(total);
+      }
     }
 
-    function close() {
-      lightbox.hidden = true;
-      document.body.style.overflow = "";
-      openBtn.focus();
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        goTo(currentIndex - 1);
+      });
     }
 
-    openBtn.addEventListener("click", open);
-    closeBtn.addEventListener("click", close);
-    if (backdrop) backdrop.addEventListener("click", close);
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        goTo(currentIndex + 1);
+      });
+    }
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !lightbox.hidden) {
-        close();
+    dots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var idx = Number(dot.dataset.slide);
+        if (!isNaN(idx)) goTo(idx);
+      });
+    });
+
+    carousel.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") {
+        goTo(currentIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        goTo(currentIndex + 1);
       }
     });
+
+    if (viewport) {
+      var startX = 0;
+      var startY = 0;
+      viewport.addEventListener(
+        "touchstart",
+        function (e) {
+          if (e.touches && e.touches.length === 1) {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+          }
+        },
+        { passive: true }
+      );
+      viewport.addEventListener(
+        "touchend",
+        function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - startX;
+          var dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+            goTo(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    goTo(0);
   }
 
   function initYear() {
@@ -682,7 +746,7 @@
     initServiceTabs();
     initServicePrefill();
     initBookingForm();
-    initLightbox();
+    initGalleryCarousel();
     initYear();
   });
 })();

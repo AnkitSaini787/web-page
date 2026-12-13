@@ -1,0 +1,76 @@
+{
+  "business_name": "Shri Shyam Refrigeration losal",
+  "short_name": "Shri Shyam Refrigeration",
+  "business_name_hi": "श्री श्याम रेफ्रिजरेशन लोसल",
+  "category": "Mechanic",
+  "description_hi": "हमारे यहां पर ए.सी, फ्रिज, वाशिंग मशीन, आर.ओ, गिजर, वाटर कूलर, डी-फ्रिज आदी की सर्वोस का काम कीया जाता है।",
+  "description_en": "Service and repair work for AC, Refrigerator (Fridge), Washing Machine, RO Water Purifier, Geyser, Water Cooler, Deep Freezer, and related appliances.",
+  "services_listed": [
+    "AC (Air Conditioner) Repair & Service",
+    "Air Cooler & Water Cooler Repair & Service",
+    "RO Water Purifier / Filter Water Machine Service",
+    "Refrigerator (Fridge) Repair & Service",
+    "Washing Machine Repair & Service",
+    "Geyser Repair & Service",
+    "Deep Freezer Repair & Service"
+  ],
+  "address": {
+    "formatted": "Ward No. 01, Shri Shyam Refrigeration, Didwana Road, LosalSikarRaj, Losal, Rajasthan 332025",
+    "street": "Ward No. 01, Shri Shyam Refrigeration, Didwana Road",
+    "locality": "LosalSikarRaj",
+    "city": "Losal",
+    "district": "Sikar",
+    "state": "Rajasthan",
+    "pin_code": "332025",
+    "country": "India",
+    "country_code": "IN",
+    "plus_code": "CW66+8J Losal, Rajasthan",
+    "global_plus_code": "7JVPCW66+8J"
+  },
+  "phone": {
+    "display": "096100 04365",
+    "international": "+91 96100 04365",
+    "raw_digits": "9610004365",
+    "e164": "+919610004365",
+    "tel_href": "tel:+919610004365",
+    "whatsapp_number": "919610004365"
+  },
+  "website": null,
+  "hours": {
+    "summary": "Open · Closes 12 AM",
+    "observed_days": {
+      "Sunday": "Open 24 hours"
+    },
+    "timezone": "Asia/Calcutta",
+    "note": "Google Maps unauthenticated view displayed 'Open · Closes 12 AM' on the overview card and 'Sunday: Open 24 hours' when expanded; full Monday-Saturday schedule was not exposed in limited view."
+  },
+  "google_rating": 4.9,
+  "review_count": null,
+  "reviews": [],
+  "reviews_note": "Google Maps rendered in unauthenticated limited view ('You're seeing a limited view of Google Maps'), which displayed the 4.9 star rating but hid the review count and individual review snippets.",
+  "location": {
+    "latitude": 27.4108548,
+    "longitude": 74.9115202,
+    "place_id": "ChIJs-PYTVhhazkRR8fSzHwhT3E",
+    "feature_id": "0x396b61584dd8e3b3:0x714f217cccd2c747",
+    "cid": "8164781469342025543",
+    "kg_mid": "/g/11yjg94sqr",
+    "short_url": "https://maps.app.goo.gl/BpiNPGAkwDB2JKLu6?g_st=aw",
+    "canonical_url": "https://www.google.com/maps/place/Shri+Shyam+Refrigeration+losal/@27.4108548,74.9115202,17z/data=!3m1!4b1!4m6!3m5!1s0x396b61584dd8e3b3:0x714f217cccd2c747!8m2!3d27.4108548!4d74.9115202!16s%2Fg%2F11yjg94sqr",
+    "cid_url": "https://www.google.com/maps?cid=8164781469342025543",
+    "embed_url": "https://maps.google.com/maps?q=27.4108548,74.9115202&z=16&output=embed"
+  },
+  "photos": [
+    {
+      "filename": "ac-outdoor-unit-installation.jpg",
+      "relative_path": "assets/photos/ac-outdoor-unit-installation.jpg",
+      "width": 1600,
+      "height": 1200,
+      "caption": "LG Dual Inverter AC outdoor unit installation/service at Shri Shyam Refrigeration, Losal",
+      "uploaded_by": "Tejpal Saini",
+      "date": "2026-03-10",
+      "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdt_ZJHd-ufT9_WAQSzm9rjUFEdXnXlZEzBSJpwIMi_E4d4NsiHey5owa7ryPpPAarYU4lb3y4z_6SCBk9oRG8edrBaY4eIyorn1ktbsYcroucoUprUNBR7hQRByUM4a2Qj-sh3l1ihPDo2=w1600-h1200-no"
+    }
+  ],
+  "photos_note": "Only 1 photo is uploaded on the Google Maps listing. Street View at the business pin reports 'No Street View imagery available here.'"
+}

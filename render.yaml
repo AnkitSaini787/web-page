@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: shri-shyam-refrigeration-losal
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_PIN
+        sync: false # Set your workshop admin PIN in Render Dashboard (defaults to 4365 if unset)

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop Admin Dashboard | Shri Shyam Refrigeration Losal</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <a href="./index.html" class="brand" aria-label="Back to Shri Shyam Refrigeration website">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="4" fill="#0B1F3A" stroke="#F59E0B" stroke-width="2.2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Shri Shyam Refrigeration</span>
+          <span class="brand-sub">Workshop Admin · श्री श्याम रेफ्रिजरेशन</span>
+        </span>
+      </a>
+
+      <div class="admin-header-actions">
+        <a href="./index.html" class="btn btn-outline btn-sm">← Public Site</a>
+        <button type="button" class="btn btn-outline btn-sm" id="refresh-btn" hidden>Refresh</button>
+        <button type="button" class="btn btn-amber btn-sm" id="export-csv-btn" hidden>Export CSV</button>
+        <button type="button" class="btn btn-primary btn-sm" id="logout-btn" hidden>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- PIN Login View -->
+      <section class="login-wrap" id="login-view" aria-labelledby="login-title">
+        <div class="login-card">
+          <div class="login-badge">Workshop Staff Access</div>
+          <h1 id="login-title">Workshop Bookings Dashboard</h1>
+          <p class="login-desc">
+            Sign in with your workshop PIN to view customer repair requests, update job statuses, add technician notes, and export records.
+          </p>
+
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label for="admin-pin">Workshop PIN <span class="req">*</span></label>
+              <input
+                type="password"
+                id="admin-pin"
+                name="pin"
+                placeholder="Enter workshop PIN"
+                inputmode="numeric"
+                autocomplete="current-password"
+                required
+              />
+              <span class="field-error" id="login-error" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-submit-btn">
+              Unlock Dashboard
+            </button>
+          </form>
+
+          <p class="login-helper">
+            Tip: The workshop admin PIN can be viewed or changed anytime in <code>data/config.json</code> on the server.
+          </p>
+        </div>
+      </section>
+
+      <!-- Authenticated Dashboard View -->
+      <section class="dashboard-wrap" id="dashboard-view" hidden aria-label="Workshop Bookings Management">
+        <div class="dashboard-toast" id="dashboard-toast" role="status" aria-live="polite" hidden></div>
+
+        <!-- Summary KPI Cards -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Total Requests</span>
+            <strong class="kpi-value" id="kpi-total">0</strong>
+          </article>
+          <article class="kpi-card kpi-pending">
+            <span class="kpi-label">Pending</span>
+            <strong class="kpi-value" id="kpi-pending">0</strong>
+          </article>
+          <article class="kpi-card kpi-progress">
+            <span class="kpi-label">In Progress</span>
+            <strong class="kpi-value" id="kpi-in-progress">0</strong>
+          </article>
+          <article class="kpi-card kpi-completed">
+            <span class="kpi-label">Completed</span>
+            <strong class="kpi-value" id="kpi-completed">0</strong>
+          </article>
+        </div>
+
+        <!-- Toolbar: Search + Status Tabs -->
+        <div class="admin-toolbar">
+          <div class="search-box">
+            <label for="booking-search" class="sr-only">Search bookings</label>
+            <input
+              type="search"
+              id="booking-search"
+              placeholder="Search by Ref ID, name, mobile, appliance, area, or notes..."
+            />
+          </div>
+
+          <div class="status-tabs" role="tablist" aria-label="Filter bookings by status">
+            <button type="button" class="status-tab is-active" role="tab" aria-selected="true" data-status="all">
+              All <span class="tab-count" id="count-tab-all">0</span>
+            </button>
+            <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="pending">
+              Pending <span class="tab-count" id="count-tab-pending">0</span>
+            </button>
+            <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="in_progress">
+              In Progress <span class="tab-count" id="count-tab-in-progress">0</span>
+            </button>
+            <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="completed">
+              Completed <span class="tab-count" id="count-tab-completed">0</span>
+            </button>
+            <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="cancelled">
+              Cancelled <span class="tab-count" id="count-tab-cancelled">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bookings List -->
+        <div class="bookings-panel">
+          <div class="bookings-table-head" aria-hidden="true">
+            <span>Ref &amp; Created</span>
+            <span>Customer</span>
+            <span>Appliance &amp; Slot</span>
+            <span>Location &amp; Issue</span>
+            <span>Status &amp; Technician Notes</span>
+            <span>Actions</span>
+          </div>
+
+          <div class="bookings-state" id="bookings-loading" hidden>Loading workshop bookings...</div>
+          <div class="bookings-state" id="bookings-empty" hidden>
+            No bookings match your current filter. New customer requests submitted on the website will appear here automatically.
+          </div>
+          <div class="bookings-list" id="bookings-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="confirm-modal" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="confirm-modal-backdrop" id="delete-modal-backdrop"></div>
+    <div class="confirm-modal-dialog">
+      <h2 id="delete-modal-title">Delete Booking?</h2>
+      <p id="delete-modal-desc">Are you sure you want to permanently delete this booking record?</p>
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn btn-outline" id="cancel-delete-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./admin.js"></script>
+</body>
+</html>

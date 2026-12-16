@@ -26,6 +26,8 @@ $MimeTypes = @{
   ".webp" = "image/webp"
   ".ico"  = "image/x-icon"
   ".csv"  = "text/csv; charset=utf-8"
+  ".txt"  = "text/plain; charset=utf-8"
+  ".xml"  = "application/xml; charset=utf-8"
 }
 
 $ValidStatuses = @("pending", "in_progress", "completed", "cancelled")

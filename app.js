@@ -51,7 +51,7 @@
       book_eyebrow: "Fast Callback &amp; Visit",
       book_title: "Book a Repair or Request Callback",
       book_desc:
-        "Fill out your appliance details below. Once validated, you get an instant booking reference and a one-tap WhatsApp confirmation sent straight to Shri Shyam Refrigeration (096100 04365).",
+        "Fill out your appliance details below and submit to send your repair request directly to Shri Shyam Refrigeration on WhatsApp (096100 04365).",
       loc_eyebrow: "Visit or Call Us",
       loc_title: "Location, Hours &amp; Directions",
       loc_desc: "Find Shri Shyam Refrigeration on Didwana Road in Losal, Sikar district, Rajasthan.",
@@ -62,6 +62,14 @@
       lbl_area: 'Area / Address in Losal <span class="req">*</span>',
       lbl_issue: "Problem / Service Needed",
       btn_current_location: "Select Current Location",
+      btn_submit_wa: "Send Request on WhatsApp",
+      confirm_badge_wa: "Direct WhatsApp Request",
+      confirm_title_wa: "Ready in WhatsApp",
+      confirm_note_wa:
+        "Your repair request opens directly in WhatsApp (<strong>096100 04365</strong>). If WhatsApp did not open automatically, tap <strong>Open WhatsApp</strong> below or call us now.",
+      btn_open_wa: "Open WhatsApp",
+      btn_call_now_confirm: "Call 096100 04365 Now",
+      btn_another_req: "Submit Another Request",
       ph_name: "Enter your full name",
       ph_phone: "Enter 10-digit mobile number",
       ph_area: "Enter your address, ward, or landmark",
@@ -111,7 +119,7 @@
       book_eyebrow: "तुरंत कॉलबैक",
       book_title: "रिपेयर बुक करें या कॉलबैक मांगें",
       book_desc:
-        "नीचे अपने उपकरण की जानकारी भरें। सबमिट करने पर तुरंत रेफरेंस नंबर और WhatsApp मैसेज तैयार हो जाएगा।",
+        "नीचे अपने उपकरण की जानकारी भरें और सबमिट करें — आपकी रिपेयर रिक्वेस्ट सीधे Shri Shyam Refrigeration के WhatsApp (096100 04365) पर खुलेगी।",
       loc_eyebrow: "वर्कशॉप का पता",
       loc_title: "लोकेशन, समय और दिशा-निर्देश",
       loc_desc: "डीडवाना रोड, वार्ड नं. 01, लोसल, जिला सीकर (राजस्थान)।",
@@ -122,6 +130,14 @@
       lbl_area: 'लोसल में पता / वार्ड <span class="req">*</span>',
       lbl_issue: "समस्या / सर्विस विवरण",
       btn_current_location: "वर्तमान लोकेशन चुनें",
+      btn_submit_wa: "व्हाट्सएप पर रिक्वेस्ट भेजें",
+      confirm_badge_wa: "सीधा व्हाट्सएप अनुरोध",
+      confirm_title_wa: "व्हाट्सएप पर तैयार",
+      confirm_note_wa:
+        "आपकी रिक्वेस्ट सीधे WhatsApp (<strong>096100 04365</strong>) में खुलती है। यदि अपने आप नहीं खुला, तो नीचे <strong>WhatsApp खोलें</strong> पर टैप करें या कॉल करें।",
+      btn_open_wa: "WhatsApp खोलें",
+      btn_call_now_confirm: "अभी कॉल करें: 096100 04365",
+      btn_another_req: "एक और रिक्वेस्ट भेजें",
       ph_name: "अपना पूरा नाम लिखें",
       ph_phone: "10 अंकों का मोबाइल नंबर लिखें",
       ph_area: "अपना पता, वार्ड या नजदीकी पहचान लिखें",
@@ -442,24 +458,23 @@
       }
     }
 
-    function showConfirmationView(booking, savedToServer) {
-      var refId = booking.refId || booking.id || "SSR-" + String(Math.floor(1000 + Math.random() * 9000));
+    function showConfirmationView(booking) {
+      var refId = "SSR-" + String(Math.floor(1000 + Math.random() * 9000));
       var displayPhone = normalizeIndianPhone(booking.phone || "");
+      var lang = booking.lang === "hi" ? "hi" : "en";
+      var dict = TRANSLATIONS[lang];
+
       refEl.textContent = refId;
 
       if (statusBadgeEl) {
-        statusBadgeEl.classList.toggle("is-fallback", !savedToServer);
-        statusBadgeEl.textContent = savedToServer
-          ? "Saved to Workshop Booking System"
-          : "Offline Fallback — Ready for WhatsApp";
+        statusBadgeEl.classList.remove("is-fallback");
+        statusBadgeEl.textContent = dict.confirm_badge_wa;
       }
       if (titleEl) {
-        titleEl.textContent = savedToServer ? "Booking Request Saved" : "Request Ready to Send";
+        titleEl.textContent = dict.confirm_title_wa;
       }
       if (noteEl) {
-        noteEl.innerHTML = savedToServer
-          ? "Your repair request has been saved to Shri Shyam Refrigeration’s workshop system. For faster dispatch, tap below to send on WhatsApp or call <strong>096100 04365</strong>."
-          : "Could not reach the local workshop booking server right now, so your details are ready below. Tap to send directly on WhatsApp or call <strong>096100 04365</strong>.";
+        noteEl.innerHTML = dict.confirm_note_wa;
       }
 
       summaryEl.innerHTML = "";
@@ -498,11 +513,17 @@
       waLines.push("Time: " + booking.slot);
       waLines.push("Issue: " + booking.issue);
 
-      waLinkEl.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waLines.join("\n"));
+      var waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waLines.join("\n"));
+      waLinkEl.href = waUrl;
 
       form.hidden = true;
       confirmation.hidden = false;
       confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      var win = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = waUrl;
+      }
     }
 
     nameInput.addEventListener("input", function () {
@@ -582,52 +603,7 @@
         lang: lang
       };
 
-      if (window.location.protocol === "file:") {
-        showConfirmationView(payload, false);
-        return;
-      }
-
-      var originalBtnText = submitBtn ? submitBtn.textContent : "Confirm Repair Request";
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Saving Request...";
-      }
-
-      fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      })
-        .then(function (res) {
-          return res
-            .json()
-            .catch(function () {
-              return {};
-            })
-            .then(function (data) {
-              return { status: res.status, ok: res.ok, data: data };
-            });
-        })
-        .then(function (result) {
-          if (result.ok && result.data && result.data.ok && result.data.booking) {
-            showConfirmationView(result.data.booking, true);
-            return;
-          }
-          if (result.status === 400 && result.data && result.data.error) {
-            showServerError(result.data.error);
-            return;
-          }
-          showConfirmationView(payload, false);
-        })
-        .catch(function () {
-          showConfirmationView(payload, false);
-        })
-        .finally(function () {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalBtnText;
-          }
-        });
+      showConfirmationView(payload);
     });
 
     if (resetBtn) {

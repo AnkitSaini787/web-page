@@ -820,44 +820,65 @@ a:focus-visible {
 }
 
 .extra-appliances-head p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 0.92rem;
   color: var(--slate-600);
 }
 
-.appliance-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.extra-services-grid {
+  display: grid;
+  gap: 16px;
 }
 
-.appliance-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.extra-service-card {
   background: var(--white);
   border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.extra-service-card h4 {
+  font-family: var(--font-display);
+  margin: 0 0 10px;
+  font-size: 1.04rem;
   color: var(--navy-900);
-  font-weight: 600;
-  font-size: 0.9rem;
-  padding: 9px 14px;
-  border-radius: 10px;
-  cursor: pointer;
-  max-width: 100%;
-  text-align: left;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.appliance-chip:hover {
-  border-color: var(--cyan-600);
-  background: var(--cyan-100);
+.extra-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 7px;
+  flex-grow: 1;
 }
 
-.chip-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--cyan-500);
+.extra-features li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.89rem;
+  color: var(--slate-700);
+}
+
+.extra-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--cyan-600);
+  font-weight: 800;
+}
+
+.extra-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.extra-card-actions .btn-primary {
+  flex: 1;
 }
 
 /* Photo Gallery Carousel */
@@ -1544,6 +1565,108 @@ a:focus-visible {
   gap: 10px;
 }
 
+/* Service Areas & FAQ Section */
+.faq-section {
+  background: var(--slate-50);
+  border-top: 1px solid var(--slate-200);
+}
+
+.service-area-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #0b1f3a 0%, #122d52 100%);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+
+.service-area-copy strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.03rem;
+  margin-bottom: 3px;
+}
+
+.service-area-copy p {
+  margin: 0;
+  font-size: 0.91rem;
+  color: #cbd5e1;
+}
+
+.service-area-banner .btn-primary {
+  background: var(--amber-500);
+  color: var(--navy-950);
+}
+
+.service-area-banner .btn-primary:hover {
+  background: #fbbf24;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.faq-item[open] {
+  border-color: rgba(2, 132, 199, 0.35);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 52px;
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--navy-900);
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--cyan-600);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 18px 16px;
+  font-size: 0.94rem;
+  color: var(--slate-600);
+}
+
+.faq-item p a {
+  color: var(--cyan-600);
+  font-weight: 700;
+}
+
 /* Location & Maps */
 .location-section {
   background: var(--white);
@@ -1836,6 +1959,10 @@ a:focus-visible {
   }
 
   .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .extra-services-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 

@@ -12,9 +12,9 @@
       nav_location: "Location & Hours",
       hero_location_pill: "Ward No. 01, Didwana Road, Losal",
       hero_title:
-        'Fast &amp; Trusted <span class="text-accent">AC, Air Cooler &amp; RO Water Purifier</span> Repair in Losal',
+        'Fast &amp; Trusted <span class="text-accent">AC, Fridge, Cooler &amp; RO Repair</span> in Losal',
       hero_subtitle:
-        "Shri Shyam Refrigeration Losal — your local appliance &amp; cooling specialists for Split &amp; Window AC, Desert &amp; Room Air Coolers, RO/UV Water Purifiers, Refrigerators, Washing Machines, Geysers &amp; Deep Freezers.",
+        "Shri Shyam Refrigeration Losal — your local specialists near Didwana Road for Split &amp; Window AC, Refrigerator (Fridge), Air Cooler, RO Water Purifier, Washing Machine, Geyser &amp; Deep Freezer repair across Losal and nearby Sikar areas.",
       cta_call_now: "Call Now: 096100 04365",
       cta_book_repair: "Book Repair",
       trust_1: "Open till 12 AM · Sunday 24 Hours",
@@ -40,8 +40,11 @@
       srv_ro_title: "Water Purifier / RO Filter Service",
       srv_ro_desc:
         "Clean, safe drinking water maintenance for all major domestic and commercial RO filter water machines.",
-      extra_title: "Also Repaired &amp; Serviced at Our Workshop",
-      extra_sub: "Directly listed on Shri Shyam Refrigeration Losal’s official service profile:",
+      extra_title: "Fridge, Washing Machine, Geyser &amp; Deep Freezer Repair in Losal",
+      extra_sub: "Also repaired and serviced at our Didwana Road workshop and across nearby Sikar areas:",
+      extra_fridge_title: "Refrigerator (Fridge) &amp; Deep Freezer",
+      extra_washer_title: "Washing Machine Repair",
+      extra_geyser_title: "Geyser &amp; Commercial Water Cooler",
       gallery_eyebrow: "Work &amp; Workshop Showcase",
       gallery_title: "Photo Gallery",
       gallery_desc:
@@ -70,6 +73,28 @@
       btn_open_wa: "Open WhatsApp",
       btn_call_now_confirm: "Call 096100 04365 Now",
       btn_another_req: "Submit Another Request",
+      faq_eyebrow: "Local Coverage &amp; Answers",
+      faq_title: "Service Areas &amp; Frequently Asked Questions",
+      faq_desc:
+        "Serving homes, shops, and businesses across Ward No. 01, Didwana Road, Losal, and nearby areas in Sikar district, Rajasthan.",
+      area_banner_title: "Service Coverage Around Losal (PIN 332025)",
+      area_banner_desc:
+        "Workshop &amp; technician visits covering Didwana Road, Ward No. 01, Losal town, and surrounding Sikar district localities.",
+      faq_q1: "Do you provide home-visit AC &amp; Fridge repair in Losal and nearby areas?",
+      faq_a1:
+        'Yes. Shri Shyam Refrigeration Losal serves customers across Ward No. 01, Didwana Road, Losal, and nearby areas in Sikar district, Rajasthan. Call <a href="tel:+919610004365">096100 04365</a> or send your GPS pin via WhatsApp for doorstep or workshop service.',
+      faq_q2: "Which home and commercial appliances do you repair?",
+      faq_a2:
+        "We repair and service Split &amp; Window AC, Refrigerators (Fridge), Desert &amp; Room Air Coolers, RO/UV Water Purifiers, Washing Machines, Geysers, Commercial Water Coolers, and Deep Freezers.",
+      faq_q3: "What are your opening hours in Losal?",
+      faq_a3:
+        'Our Google Maps listing displays <strong>Open · Closes 12 AM</strong> and <strong>Sunday: Open 24 hours</strong>. Please call <a href="tel:+919610004365">096100 04365</a> before dropping by on weekdays to confirm immediate technician availability.',
+      faq_q4: "How can I book a repair or share my current location?",
+      faq_a4:
+        'Fill out the <a href="#booking">Book Repair</a> form above, optionally tap <strong>Select Current Location</strong> to attach your Google Maps GPS pin, and click <strong>Send Request on WhatsApp</strong> to message 096100 04365 directly.',
+      faq_q5: "Where is Shri Shyam Refrigeration located?",
+      faq_a5:
+        "Our workshop is at <strong>Ward No. 01, Shri Shyam Refrigeration, Didwana Road, Losal, District Sikar, Rajasthan 332025</strong> (Plus Code: CW66+8J Losal, Rajasthan).",
       ph_name: "Enter your full name",
       ph_phone: "Enter 10-digit mobile number",
       ph_area: "Enter your address, ward, or landmark",
@@ -83,9 +108,9 @@
       nav_location: "पता व समय",
       hero_location_pill: "वार्ड नं. 01, डीडवाना रोड, लोसल",
       hero_title:
-        'लोसल में भरोसेमंद <span class="text-accent">AC, एयर कूलर और RO वाटर प्यूरीफायर</span> रिपेयर व सर्विस',
+        'लोसल में भरोसेमंद <span class="text-accent">AC, फ्रिज, कूलर और RO</span> रिपेयर व सर्विस',
       hero_subtitle:
-        "श्री श्याम रेफ्रिजरेशन लोसल — स्प्लिट व विंडो ए.सी., डेजर्ट व रूम एयर कूलर, आर.ओ. वाटर प्यूरीफायर, फ्रिज, वाशिंग मशीन, गीजर और डी-फ्रिज की अनुभवी सर्विस।",
+        "श्री श्याम रेफ्रिजरेशन लोसल — डीडवाना रोड के पास स्प्लिट व विंडो ए.सी., फ्रिज (रेफ्रिजरेटर), एयर कूलर, आर.ओ. वाटर प्यूरीफायर, वाशिंग मशीन, गीजर और डी-फ्रिज की अनुभवी सर्विस।",
       cta_call_now: "अभी कॉल करें: 096100 04365",
       cta_book_repair: "रिपेयर बुक करें",
       trust_1: "रात 12 बजे तक खुला · रविवार 24 घंटे",
@@ -108,8 +133,11 @@
       srv_cooler_desc: "घरेलू डेजर्ट कूलर, फाइबर कूलर और वाटर कूलर की मोटर, पंप व पैड सर्विस।",
       srv_ro_title: "RO वाटर प्यूरीफायर / फिल्टर मशीन सर्विस",
       srv_ro_desc: "सभी घरेलू और कमर्शियल आर.ओ. मशीनों की रिपेयर, फिल्टर/मेंब्रेन बदलाव और TDS जांच।",
-      extra_title: "अन्य उपकरण जिनकी सर्विस की जाती है",
-      extra_sub: "श्री श्याम रेफ्रिजरेशन लोसल की Google Maps प्रोफाइल पर सूचीबद्ध:",
+      extra_title: "लोसल में फ्रिज, वाशिंग मशीन, गीजर और डी-फ्रिज रिपेयर",
+      extra_sub: "डीडवाना रोड स्थित हमारे वर्कशॉप और आसपास के सीकर क्षेत्रों में इन उपकरणों की भी सर्विस उपलब्ध है:",
+      extra_fridge_title: "फ्रिज (रेफ्रिजरेटर) एवं डी-फ्रिज",
+      extra_washer_title: "वाशिंग मशीन रिपेयर",
+      extra_geyser_title: "गीजर एवं वाटर कूलर सर्विस",
       gallery_eyebrow: "कार्य एवं वर्कशॉप झलक",
       gallery_title: "फोटो गैलरी",
       gallery_desc:
@@ -138,6 +166,26 @@
       btn_open_wa: "WhatsApp खोलें",
       btn_call_now_confirm: "अभी कॉल करें: 096100 04365",
       btn_another_req: "एक और रिक्वेस्ट भेजें",
+      faq_eyebrow: "सेवा क्षेत्र और सवाल-जवाब",
+      faq_title: "लोसल सेवा क्षेत्र एवं अक्सर पूछे जाने वाले प्रश्न",
+      faq_desc: "वार्ड नं. 01, डीडवाना रोड, लोसल और आसपास के सीकर जिला क्षेत्रों में घरेलू व दुकान उपकरणों की सर्विस।",
+      area_banner_title: "लोसल व आसपास सेवा क्षेत्र (पिन कोड 332025)",
+      area_banner_desc: "डीडवाना रोड, वार्ड नं. 01, लोसल शहर और आसपास के सीकर क्षेत्रों में वर्कशॉप व विजिट सर्विस।",
+      faq_q1: "क्या लोसल और आसपास के क्षेत्रों में AC व फ्रिज रिपेयर की होम विजिट मिलती है?",
+      faq_a1:
+        'हाँ, श्री श्याम रेफ्रिजरेशन लोसल में वार्ड नं. 01, डीडवाना रोड और आसपास के सीकर क्षेत्रों में सेवा देता है। तुरंत संपर्क के लिए <a href="tel:+919610004365">096100 04365</a> पर कॉल करें या WhatsApp पर लोकेशन भेजें।',
+      faq_q2: "आपके वर्कशॉप पर कौन-कौन से उपकरण रिपेयर होते हैं?",
+      faq_a2:
+        "हमारे यहाँ स्प्लिट व विंडो ए.सी., फ्रिज (रेफ्रिजरेटर), एयर कूलर, आर.ओ. वाटर प्यूरीफायर, वाशिंग मशीन, गीजर, वाटर कूलर और डी-फ्रिज की रिपेयर व सर्विस की जाती है।",
+      faq_q3: "लोसल में दुकान खुलने का समय क्या है?",
+      faq_a3:
+        'हमारी Google Maps प्रोफाइल के अनुसार दुकान रात 12 बजे तक खुलती है और रविवार को 24 घंटे सेवा उपलब्ध है। सप्ताह के दिनों में विजिट से पहले <a href="tel:+919610004365">096100 04365</a> पर कॉल अवश्य करें।',
+      faq_q4: "रिपेयर बुक कैसे करें और अपनी लोकेशन कैसे भेजें?",
+      faq_a4:
+        'ऊपर <a href="#booking">रिपेयर बुक करें</a> फॉर्म भरें, चाहें तो <strong>वर्तमान लोकेशन चुनें</strong> बटन दबाकर GPS पिन जोड़ें और <strong>व्हाट्सएप पर रिक्वेस्ट भेजें</strong> पर क्लिक करें।',
+      faq_q5: "श्री श्याम रेफ्रिजरेशन लोसल का सही पता क्या है?",
+      faq_a5:
+        "वार्ड नं. 01, श्री श्याम रेफ्रिजरेशन, डीडवाना रोड, लोसल, जिला सीकर, राजस्थान 332025 (Plus Code: CW66+8J Losal, Rajasthan)।",
       ph_name: "अपना पूरा नाम लिखें",
       ph_phone: "10 अंकों का मोबाइल नंबर लिखें",
       ph_area: "अपना पता, वार्ड या नजदीकी पहचान लिखें",
